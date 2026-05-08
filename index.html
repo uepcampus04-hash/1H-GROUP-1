@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UEP | Student Portal</title>
+
+    <!-- FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --primary-red: #a31d1d; /* Updated to match News page red */
+            --dark-red: #8d161a;
+        }
+
+        /* ================= HEADER (Unified with News Design) ================= */
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 6%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444;
+            font-weight: 700;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .enroll-nav-btn {
+            background: var(--primary-red);
+            color: white !important;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(163, 29, 29, 0.3);
+            transition: 0.3s;
+        }
+
+        .enroll-nav-btn:hover {
+            background: var(--dark-red);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(163, 29, 29, 0.4);
+        }
+
+        /* ================= WELCOME SECTION ================= */
+        .welcome-section {
+            width: 100%;
+            padding: 70px 20px;
+            text-align: center;
+            background: #f5f5f5;
+        }
+
+        .welcome-title {
+            font-size: 4.8rem;
+            color: var(--primary-red);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 55px;
+            letter-spacing: -2px;
+        }
+
+        .video-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .video-container video {
+            width: 650px;
+            max-width: 90%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* ================= ENROLLMENT SECTION ================= */
+        .enrollment-section {
+            width: 100%;
+            background: var(--primary-red);
+            padding: 80px 20px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .enrollment-section h1 {
+            color: white;
+            font-size: 3rem;
+            font-weight: 500;
+            margin-bottom: 45px;
+            letter-spacing: 1px;
+        }
+
+        .button-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .portal-btn {
+            width: 260px;
+            background: white;
+            padding: 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .portal-btn:hover {
+            transform: translateY(-10px);
+        }
+
+        .portal-btn i {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+        }
+
+        .portal-btn h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #111;
+            color: #ccc;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.95rem;
+        }
+
+        /* ================= MOBILE ================= */
+        @media(max-width: 768px) {
+            .main-nav {
+                padding: 15px 5%;
+            }
+
+            .nav-links {
+                display: none; /* Consider adding a hamburger menu later */
+            }
+
+            .welcome-title {
+                font-size: 2.2rem;
+            }
+
+            .video-container video {
+                width: 100%;
+            }
+
+            .enrollment-section h1 {
+                font-size: 2rem;
+            }
+
+            .portal-btn {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- UPDATED HEADER -->
+    <nav class="main-nav">
+        <div class="logo-area">
+            <img src="logo3.png" height="50" alt="UEP Logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="Enrollment.html" class="enroll-nav-btn">Admission</a></li>
+        </ul>
+    </nav>
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section">
+        <h1 class="welcome-title">
+            Welcome to University of Eastern Pangasinan
+        </h1>
+
+        <div class="video-container">
+            <video autoplay muted loop controls>
+                <source src="uep.mp4" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </div>
+    </section>
+
+    <!-- ENROLLMENT SECTION -->
+    <section class="enrollment-section">
+        <h1>ONLINE ENROLLMENT ONGOING</h1>
+
+        <div class="button-wrapper">
+            <a href="Enrollment.html" class="portal-btn">
+                <i class="fas fa-user-plus"></i>
+                <h2>New Student</h2>
+            </a>
+
+            <a href="oldstud.html" class="portal-btn">
+                <i class="fas fa-id-card"></i>
+                <h2>Old Student</h2>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 University of Eastern Pangasinan | Academic Excellence
+    </footer>
+
+</body>
+</html>

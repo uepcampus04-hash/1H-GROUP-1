@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UEP | Old Student Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-red: #a31d1d; 
+            --accent-red: #8b1515;
+            --off-white: #f4f7f6;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--off-white);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Navigation --- */
+        .main-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #444444;
+            font-weight: 800;
+            font-size: 1.1rem;
+            transition: 0.3s ease;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links a:hover { color: var(--primary-red); }
+
+        /* --- THE BIG RED BANNER --- */
+        .red-banner {
+            background-color: var(--primary-red);
+            height: 35vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .red-banner h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 900;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Login Card Overlap --- */
+        .login-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 20px;
+            margin-top: -80px; 
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .login-card i.main-icon {
+            font-size: 3.5rem;
+            color: var(--primary-red);
+            margin-bottom: 20px;
+            background: #fff5f5;
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .login-card h2 {
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: #1a1a1a;
+        }
+
+        /* Input Styling */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            font-family: inherit;
+            background: #fafafa;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(163, 29, 29, 0.05);
+        }
+
+        .login-btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: var(--accent-red);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(163, 29, 29, 0.2);
+        }
+
+        .options {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .options a {
+            color: var(--primary-red);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        @media (max-width: 480px) {
+            .login-card { padding: 40px 25px; }
+            .red-banner { height: 30vh; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="main-nav">
+    <div class="nav-container">
+        <img src="logo3.png" height="50" alt="UEP Logo">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="red-banner">
+    <h1>Student Portal</h1>
+    <p style="opacity: 0.8; letter-spacing: 1px;">Continuing the Journey of Excellence</p>
+</section>
+
+<main class="login-wrapper">
+    <div class="login-card">
+        <i class="fas fa-id-badge main-icon"></i>
+        <h2>Sign In</h2>
+        
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="input-group">
+                <i class="fas fa-user-graduate"></i>
+                <input type="text" id="studentID" placeholder="Student ID (e.g. 2024-0001)" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="login-btn">Login to SIS</button>
+        </form>
+
+        <div class="options">
+            <a href="#">Forgot Password?</a>
+            <a href="Enrollment.html">New Student?</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    © 2026 UNIVERSITY OF EASTERN PANGASINAN
+</footer>
+
+<script>
+    function handleLogin(event) {
+        event.preventDefault();
+        const id = document.getElementById('studentID').value;
+        alert(`Attempting to access Student Records for ID: ${id}`);
+        // You can redirect here using window.location.href = 'dashboard.html';
+    }
+
+    // Optional: Auto-format Student ID as you type
+    const studentID = document.getElementById('studentID');
+    studentID.addEventListener('input', function(e) {
+        // Only allows numbers and hyphens
+        this.value = this.value.replace(/[^0-9-]/g, '');
+    });
+</script>
+
+</body>
+</html>
